@@ -47,6 +47,7 @@ const DesignForm: React.FC<Props> = ({ templateId, accentColor, onChange }) => {
               <button
                 key={t.id}
                 onClick={() => onChange('templateId', t.id)}
+                aria-pressed={templateId === t.id}
                 className={`flex items-center justify-between px-4 py-3 rounded-xl border text-[13px] font-black uppercase tracking-wide transition-all ${
                   templateId === t.id
                     ? 'bg-zinc-900 dark:bg-zinc-100 text-white dark:text-zinc-900 border-transparent shadow-lg'
@@ -70,6 +71,8 @@ const DesignForm: React.FC<Props> = ({ templateId, accentColor, onChange }) => {
               <button
                 key={c}
                 onClick={() => onChange('accentColor', c)}
+                aria-label={`Use accent colour ${c}`}
+                aria-pressed={accentColor === c}
                 className={`w-10 h-10 rounded-full border-4 transition-all hover:scale-110 active:scale-90 flex items-center justify-center ${
                   accentColor === c ? 'border-zinc-300 dark:border-zinc-700 shadow-md' : 'border-transparent'
                 }`}
@@ -79,10 +82,11 @@ const DesignForm: React.FC<Props> = ({ templateId, accentColor, onChange }) => {
               </button>
             ))}
             <div className="relative group">
-              <input 
-                type="color" 
+              <input
+                type="color"
                 value={accentColor}
                 onChange={(e) => onChange('accentColor', e.target.value)}
+                aria-label="Pick a custom accent colour"
                 className="w-10 h-10 rounded-full border-none cursor-pointer opacity-0 absolute inset-0 z-10"
               />
               <div 

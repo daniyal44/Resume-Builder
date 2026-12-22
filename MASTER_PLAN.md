@@ -1,7 +1,7 @@
 # Master Plan — OwnResume (SEO · AEO · GEO · UI · Release)
 
-**Status:** Phase 1 complete · **Last updated:** 12 November 2026
-**Live URL:** https://getownresume.netlify.app/ · **Repo:** daniyal44/Resume-Builder
+**Status:** Phases 1–2 complete · production audit complete (v1.1.0) · **Last updated:** 12 November 2026
+**Live URL:** https://getyourownresume.netlify.app/ · **Repo:** daniyal44/Resume-Builder
 
 ---
 
@@ -96,12 +96,34 @@ Turn OwnResume from a working resume editor into a **discoverable, professional,
 
 ---
 
+## 3b. Production audit — 12 November 2026 (v1.1.0)
+
+A full audit of the shipped site found that two Phase 1 "done" items were wrong in ways only the live deployment could
+reveal. Both are fixed and are now guarded by `npm run check:seo`.
+
+| Finding | Severity | Resolution |
+| --- | --- | --- |
+| Every canonical, OG image, sitemap entry, robots sitemap line, `llms.txt` link and JSON-LD `@id` used `getownresume.netlify.app`, which returns **HTTP 502**. The live origin is `getyourownresume.netlify.app`. 103 references | Critical | Replaced globally; validator now fails on the dead host and on any off-origin canonical |
+| `_redirects` catch-all returned the app shell with **HTTP 200** for every unknown path (soft 404s) | Critical | Replaced with a real `404` → `public/404.html` |
+| JSON import spread unvalidated input onto the model (could crash the preview, kept unknown keys) | High | All external data passes `normalizeResumeData` with type checks, scheme sanitising and size caps |
+| `localStorage` accessed unguarded in theme init, save and list read | High | Guarded storage service with availability probe, entry validation and a visible save failure |
+| Synchronous save on every keystroke | High | 400 ms debounced autosave + `pagehide` flush |
+| PDF export had a blank second page (1131 px > 297 mm) | High | `.resume-page` drops `min-height` in print |
+| "AI resume builder" claims with no AI in the code | High | Copy, title, OG, manifest and `llms.txt` now describe the deterministic parser |
+| Templates injected `<h1>`/`<main>` into the app page | Medium | Neutral elements; thumbnails are `inert` |
+| No CSP/HSTS; manifest served as octet-stream; no PNG touch icon | Medium | Headers added and verified in Chromium; icons generated from the favicon |
+| No automated tests, no SEO guard, `dist/` committed, `rs-b@0.0.0` | Medium | Vitest suite (29 tests), SEO validator, CI wiring, `dist/` untracked, `ownresume@1.1.0` |
+
+Lesson recorded in [SEO-AEO-GEO.md](SEO-AEO-GEO.md#0-canonical-origin--the-one-fact-to-get-right): verify the
+canonical origin against the live deployment, never against the README.
+
 ## 4. Phases
 
 | Phase | Scope | Status |
 | --- | --- | --- |
 | **1. Foundation** | Meta, schema, robots, sitemap, llms.txt, UI rebuild, responsiveness, docs, push script | ✅ Complete |
 | **2. Content depth** | Static template + guide landing pages (templates, how-to-write, ATS, format), internal linking | ✅ Complete (v1) |
+| **2b. Production audit** | Canonical origin, real 404s, data validation, autosave/INP, print pagination, headers/CSP, a11y names, tests, SEO validator, docs | ✅ Complete (v1.1.0) |
 | **3. Routing & prerender** | Real routes (`react-router`), route-level meta, static prerender so crawlers get HTML without JS | ⏳ Planned |
 | **4. Growth** | Webmaster verification (Search Console, Bing), analytics with consent, `Article` + `SoftwareApplication` reviews, backlinks | ⏳ Planned |
 | **5. Product** | Word/DOCX export, cover letter builder, LinkedIn import, ATS keyword score, more locales | ⏳ Planned |

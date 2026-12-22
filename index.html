@@ -8,49 +8,49 @@
     <meta name="theme-color" content="#0b0b0f" media="(prefers-color-scheme: dark)" />
 
     <!-- ─── Primary SEO ─────────────────────────────────────────────────────── -->
-    <title>Free AI Resume Builder — Create a Resume Online | OwnResume</title>
-    <meta name="description" content="Build an ATS-friendly resume in minutes. 8 free professional templates, live A4 preview, PDF import and instant PDF export. No sign-up, fully private." />
+    <title>Free Resume Builder — Create a Resume Online | OwnResume</title>
     <meta
-      name="keywords"
-      content="resume builder, free resume builder, AI resume builder, CV maker, ATS friendly resume, professional resume template, resume maker online, PDF resume import, resume PDF export, ownresume"
+      name="description"
+      content="Build an ATS-friendly resume in minutes. 8 free professional templates, live A4 preview, PDF import and instant PDF export. No sign-up, fully private."
     />
     <meta name="author" content="OwnResume" />
     <meta name="publisher" content="OwnResume" />
     <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
     <meta name="googlebot" content="index, follow, max-snippet:-1, max-image-preview:large" />
     <meta name="bingbot" content="index, follow" />
-    <link rel="canonical" href="https://getownresume.netlify.app/" />
-    <link rel="alternate" hreflang="en" href="https://getownresume.netlify.app/" />
-    <link rel="alternate" hreflang="x-default" href="https://getownresume.netlify.app/" />
+    <link rel="canonical" href="https://getyourownresume.netlify.app/" />
+    <link rel="alternate" hreflang="en" href="https://getyourownresume.netlify.app/" />
+    <link rel="alternate" hreflang="x-default" href="https://getyourownresume.netlify.app/" />
 
     <!-- ─── Open Graph (social + AI answer cards) ───────────────────────────── -->
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="OwnResume" />
     <meta property="og:locale" content="en_US" />
-    <meta property="og:url" content="https://getownresume.netlify.app/" />
-    <meta property="og:title" content="OwnResume — Free AI Resume Builder" />
+    <meta property="og:url" content="https://getyourownresume.netlify.app/" />
+    <meta property="og:title" content="OwnResume — Free Resume Builder" />
     <meta
       property="og:description"
       content="Create a recruiter-ready, ATS-friendly resume in minutes. 8 professional templates, live A4 preview, PDF import/export. Free, no sign-up, fully private."
     />
-    <meta property="og:image" content="https://getownresume.netlify.app/og-image.png" />
+    <meta property="og:image" content="https://getyourownresume.netlify.app/og-image.png" />
+    <meta property="og:image:type" content="image/png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="OwnResume — free AI resume builder with live A4 preview" />
+    <meta property="og:image:alt" content="OwnResume — free resume builder with live A4 preview" />
 
     <!-- ─── Twitter / X ─────────────────────────────────────────────────────── -->
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="OwnResume — Free AI Resume Builder" />
+    <meta name="twitter:title" content="OwnResume — Free Resume Builder" />
     <meta
       name="twitter:description"
       content="Create a recruiter-ready, ATS-friendly resume in minutes. 8 templates, live preview, PDF import/export. Free and private."
     />
-    <meta name="twitter:image" content="https://getownresume.netlify.app/og-image.png" />
+    <meta name="twitter:image" content="https://getyourownresume.netlify.app/og-image.png" />
     <meta name="twitter:image:alt" content="OwnResume resume builder preview" />
 
     <!-- ─── Icons & PWA ─────────────────────────────────────────────────────── -->
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="apple-touch-icon" href="/favicon.svg" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
     <link rel="sitemap" type="application/xml" title="Sitemap" href="/sitemap.xml" />
     <link rel="alternate" type="text/plain" title="llms.txt" href="/llms.txt" />
@@ -63,33 +63,39 @@
       rel="stylesheet"
     />
 
-    <!-- ─── Structured data: WebSite + App ──────────────────────────────────── -->
+    <!-- ─── Structured data: WebSite + Organization + App ───────────────────── -->
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
         "@graph": [
           {
             "@type": "WebSite",
-            "@id": "https://getownresume.netlify.app/#website",
-            "url": "https://getownresume.netlify.app/",
+            "@id": "https://getyourownresume.netlify.app/#website",
+            "url": "https://getyourownresume.netlify.app/",
             "name": "OwnResume",
-            "description": "Free AI-powered resume builder with professional templates, live preview and PDF export.",
+            "description": "Free browser-based resume builder with professional templates, live A4 preview and PDF export.",
             "inLanguage": "en",
-            "publisher": { "@id": "https://getownresume.netlify.app/#organization" }
+            "publisher": { "@id": "https://getyourownresume.netlify.app/#organization" }
           },
           {
             "@type": "Organization",
-            "@id": "https://getownresume.netlify.app/#organization",
+            "@id": "https://getyourownresume.netlify.app/#organization",
             "name": "OwnResume",
-            "url": "https://getownresume.netlify.app/",
-            "logo": "https://getownresume.netlify.app/favicon.svg",
-            "description": "OwnResume builds free, private, ATS-friendly resume tools that run entirely in the browser."
+            "url": "https://getyourownresume.netlify.app/",
+            "logo": {
+              "@type": "ImageObject",
+              "url": "https://getyourownresume.netlify.app/icons/icon-512.png",
+              "width": 512,
+              "height": 512
+            },
+            "sameAs": ["https://github.com/daniyal44/Resume-Builder"],
+            "description": "OwnResume builds free, private resume tools that run entirely in the browser."
           },
           {
             "@type": "WebApplication",
-            "@id": "https://getownresume.netlify.app/#app",
+            "@id": "https://getyourownresume.netlify.app/#app",
             "name": "OwnResume Resume Builder",
-            "url": "https://getownresume.netlify.app/",
+            "url": "https://getyourownresume.netlify.app/",
             "applicationCategory": "BusinessApplication",
             "applicationSubCategory": "Resume Builder",
             "operatingSystem": "Any (web browser)",
@@ -99,13 +105,13 @@
             "description": "A free resume and CV builder with 8 professional templates, live A4 preview, PDF import, JSON backup and one-click PDF export. All data stays in the user's browser.",
             "featureList": [
               "8 professional resume templates",
-              "Live A4 preview with edit/split view",
-              "Import existing resumes from PDF and JSON",
-              "Export pixel-accurate PDF",
-              "ATS-friendly, parseable text layout",
-              "Private by design: local browser storage only",
+              "Live A4 preview with edit, split and preview modes",
+              "Import existing resumes from text-based PDF and JSON backups",
+              "Export a print-ready A4 PDF",
+              "Plain-text layout with conventional section headings",
+              "Private by design: browser local storage only",
               "Light and dark themes",
-              "Fully responsive on mobile, tablet and desktop"
+              "Responsive on mobile, tablet and desktop"
             ],
             "offers": {
               "@type": "Offer",
@@ -113,11 +119,11 @@
               "priceCurrency": "USD",
               "availability": "https://schema.org/InStock"
             },
-            "publisher": { "@id": "https://getownresume.netlify.app/#organization" }
+            "publisher": { "@id": "https://getyourownresume.netlify.app/#organization" }
           },
           {
             "@type": "HowTo",
-            "@id": "https://getownresume.netlify.app/#howto",
+            "@id": "https://getyourownresume.netlify.app/#howto",
             "name": "How to build a professional resume with OwnResume",
             "totalTime": "PT10M",
             "step": [
@@ -143,20 +149,20 @@
                 "@type": "HowToStep",
                 "position": 4,
                 "name": "Export as PDF",
-                "text": "Click Download → Export PDF to save a pixel-accurate A4 PDF ready to send to recruiters."
+                "text": "Click Download, then Export PDF, to save an A4 PDF ready to send to recruiters."
               }
             ]
           },
           {
             "@type": "FAQPage",
-            "@id": "https://getownresume.netlify.app/#faq",
+            "@id": "https://getyourownresume.netlify.app/#faq",
             "mainEntity": [
               {
                 "@type": "Question",
                 "name": "Is OwnResume really free?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "Yes. OwnResume is completely free with no account, no credit card and no trial limits. Every template and every export option is unlocked."
+                  "text": "Yes. Every template and every export option is unlocked. There is no account, no credit card and no trial limit."
                 }
               },
               {
@@ -164,7 +170,7 @@
                 "name": "Where is my resume data stored?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "All resume data is stored locally in your own browser (localStorage). Nothing is uploaded to a server, so your personal details never leave your device. You can export a JSON backup at any time."
+                  "text": "Only in your own browser (localStorage). Nothing is uploaded to a server, so your personal details never leave your device. You can export a JSON backup at any time."
                 }
               },
               {
@@ -172,7 +178,7 @@
                 "name": "Can I import an existing resume?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "Yes. You can import a text-based PDF, which is parsed into the resume form, or restore a JSON backup you exported earlier. Image-only scanned PDFs cannot be read and need a text-based PDF instead."
+                  "text": "You can import a text-based PDF, which is parsed into the resume form, or restore a JSON backup. Image-only scanned PDFs cannot be read."
                 }
               },
               {
@@ -180,29 +186,16 @@
                 "name": "Are the templates ATS-friendly?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "Yes. Every template exports real, selectable text with standard section headings, so applicant tracking systems can parse your name, contact details, experience and skills correctly."
+                  "text": "Yes. Every template exports real text with conventional section headings, so applicant tracking systems can parse your experience, education and skills."
                 }
               },
               {
                 "@type": "Question",
-                "name": "Do I need to sign up to download my resume?",
+                "name": "Do I need an account to download my resume?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "No. You can create, preview and download your resume as a PDF without creating an account or sharing an email address."
+                  "text": "No. You can create, preview and download your resume as a PDF without signing up or sharing an email address."
                 }
-              }
-            ]
-          },
-          {
-            "@type": "BreadcrumbList",
-            "@id": "https://getownresume.netlify.app/#breadcrumb",
-            "itemListElement": [
-              { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://getownresume.netlify.app/" },
-              {
-                "@type": "ListItem",
-                "position": 2,
-                "name": "Resume Builder",
-                "item": "https://getownresume.netlify.app/#builder"
               }
             ]
           }
@@ -214,10 +207,10 @@
     <div id="root"></div>
     <noscript>
       <div style="font-family: system-ui, sans-serif; max-width: 720px; margin: 48px auto; padding: 0 24px; line-height: 1.6">
-        <h1>OwnResume — Free AI Resume Builder</h1>
+        <h1>OwnResume — Free Resume Builder</h1>
         <p>
-          OwnResume is a free, private resume builder with 8 professional, ATS-friendly templates, a live A4 preview,
-          PDF import and one-click PDF export. Your data never leaves your browser.
+          OwnResume is a free, private resume builder with 8 professional templates, a live A4 preview, PDF import and
+          one-click PDF export. Your data never leaves your browser.
         </p>
         <p><strong>Please enable JavaScript to use the resume builder.</strong></p>
       </div>

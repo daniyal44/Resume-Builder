@@ -1,14 +1,15 @@
 # OwnResume
 
-> OwnResume is a free, open, browser-based AI resume builder. It creates ATS-friendly,
+> OwnResume is a free, open-source, browser-based resume builder. It creates ATS-friendly,
 > recruiter-ready resumes and CVs with 8 professional templates, a live A4 preview,
 > PDF import and one-click PDF export. No account is required and all resume data is
 > stored locally in the user's browser — nothing is uploaded to a server.
 
-URL: https://getownresume.netlify.app/
+URL: https://getyourownresume.netlify.app/
 Language: English
 Price: Free (no account, no credit card)
 Platform: Any modern web browser (desktop, tablet, mobile)
+Last updated: 2026-12-22
 
 ## What it does
 
@@ -30,9 +31,11 @@ Exported JSON files are the user's own portable backup.
 
 ## ATS compatibility
 
-All templates output real, selectable text with conventional section headings, so
-applicant tracking systems can parse name, contact details, experience, education
-and skills. Resumes are not exported as images.
+Resumes are never exported as images: every template outputs real, selectable text with
+conventional section headings, so applicant tracking systems can read the name, contact
+details, experience, education and skills. Single-column layouts (Classic, Minimal, Elegant
+Minimal, Bold Header) are the safest choice when a posting is screened by an ATS; two-column
+layouts are intended for human readers and referrals.
 
 ## Who it is for
 
@@ -52,23 +55,24 @@ Yes — text-based PDFs are parsed into the form, and JSON backups can be restor
 Image-only scanned PDFs cannot be read.
 
 ### Are the templates ATS-friendly?
-Yes. They export real text with standard section headings.
+Yes — they export real text with standard section headings. Single-column layouts parse most
+predictably; check each template's notes on the templates page.
 
 ### Do I need an account to download my resume?
 No. You can download a PDF without creating an account.
 
 ## Guides and resources
 
-- Resume builder (app): https://getownresume.netlify.app/
-- Free resume templates: https://getownresume.netlify.app/templates/
-- How to write a resume: https://getownresume.netlify.app/guides/how-to-write-a-resume/
-- ATS resume guide: https://getownresume.netlify.app/guides/ats-resume/
-- Resume format guide: https://getownresume.netlify.app/guides/resume-format/
+- Resume builder (app): https://getyourownresume.netlify.app/
+- Free resume templates: https://getyourownresume.netlify.app/templates/
+- How to write a resume: https://getyourownresume.netlify.app/guides/how-to-write-a-resume/
+- ATS resume guide: https://getyourownresume.netlify.app/guides/ats-resume/
+- Resume format guide: https://getyourownresume.netlify.app/guides/resume-format/
 
 ## Links
 
-- Sitemap: https://getownresume.netlify.app/sitemap.xml
-- Robots policy: https://getownresume.netlify.app/robots.txt
+- Sitemap: https://getyourownresume.netlify.app/sitemap.xml
+- Robots policy: https://getyourownresume.netlify.app/robots.txt
 
 ## Source
 

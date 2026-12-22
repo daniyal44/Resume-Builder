@@ -144,6 +144,9 @@ const ResumeCard: React.FC<{
         style={{ aspectRatio: '800 / 1131' }}
       >
         <div
+          // Decorative document preview: inert keeps its headings, links and text
+          // out of the accessibility tree and the tab order.
+          inert
           className="pointer-events-none absolute left-0 top-0 origin-top-left"
           style={{ width: '800px', height: '1131px', transform: `scale(${scale})` }}
         >
@@ -289,7 +292,10 @@ const HomePage: React.FC<Props> = ({
 
       <main id="top" className="mx-auto w-full max-w-6xl px-4 pb-16 pt-8 sm:px-6 sm:pt-12 lg:px-8">
         {/* ─── Hero ─────────────────────────────────────────────────────────── */}
-        <section className={hasResumes ? 'mb-10' : 'mb-12 sm:mb-16'}>
+        <section className={`relative ${hasResumes ? 'mb-10' : 'mb-12 sm:mb-16'}`}>
+          <div className="bg-grid pointer-events-none absolute -inset-x-6 -top-8 -z-10 h-72 sm:-inset-x-10 sm:h-80" aria-hidden="true" />
+          <div className="pointer-events-none absolute -left-24 -top-24 -z-10 h-64 w-64 rounded-full bg-blue-400/20 blur-3xl dark:bg-blue-500/10" aria-hidden="true" />
+          <div className="pointer-events-none absolute right-0 -top-16 -z-10 h-64 w-64 rounded-full bg-violet-400/20 blur-3xl dark:bg-violet-500/10" aria-hidden="true" />
           <h1 className="max-w-3xl text-3xl font-extrabold leading-[1.1] tracking-tight text-zinc-900 sm:text-4xl lg:text-5xl dark:text-zinc-50">
             {hasResumes ? (
               <>
@@ -403,6 +409,7 @@ const HomePage: React.FC<Props> = ({
           <div className="mb-4 flex flex-wrap items-center gap-3">
             <h2
               id="documents-heading"
+              aria-label="Your documents"
               className="text-[11px] font-black uppercase tracking-[0.2em] text-zinc-500 dark:text-zinc-500"
             >
               Your documents

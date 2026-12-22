@@ -10,14 +10,14 @@ const ProfessionalSplit = forwardRef<HTMLDivElement, Props>(({ data }, ref) => {
   const ac = accentColor || '#3b82f6';
 
   return (
-    <div ref={ref} className="bg-white min-h-[1131px] font-sans text-slate-900">
+    <div ref={ref} className="bg-white resume-page font-sans text-slate-900">
       <div className="grid grid-cols-12 gap-8 p-10">
         <div className="col-span-12 lg:col-span-7 flex flex-col gap-8">
           <header className="space-y-4">
             <div className="inline-flex items-center gap-3 px-4 py-2 rounded-full uppercase tracking-[0.35em] text-[11px] font-black" style={{ backgroundColor: ac, color: '#fff' }}>
               Professional Resume
             </div>
-            <h1 className="text-5xl font-black tracking-tight">{header.fullName || 'Your Name'}</h1>
+            <div className="text-5xl font-black tracking-tight">{header.fullName || 'Your Name'}</div>
             <p className="text-lg text-slate-600 max-w-2xl">{header.headline}</p>
           </header>
 

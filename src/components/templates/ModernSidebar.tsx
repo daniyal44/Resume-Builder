@@ -17,7 +17,7 @@ const ModernSidebar = forwardRef<HTMLDivElement, Props>(({ data }, ref) => {
   };
 
   return (
-    <div ref={ref} className="bg-white w-full min-h-[1131px] font-sans text-slate-800 flex print:shadow-none">
+    <div ref={ref} className="bg-white w-full resume-page font-sans text-slate-800 flex print:shadow-none">
       {/* Sidebar */}
       <aside className="w-[280px] bg-slate-50 border-r border-slate-200 p-8 flex flex-col gap-8 shrink-0">
         {/* Profile Pic */}
@@ -113,11 +113,11 @@ const ModernSidebar = forwardRef<HTMLDivElement, Props>(({ data }, ref) => {
       </aside>
 
       {/* Main Content */}
-      <main className="flex-1 p-12 flex flex-col gap-8">
+      <div className="flex-1 p-12 flex flex-col gap-8">
         <div>
-          <h1 className="text-4xl font-black tracking-tighter text-slate-900 border-l-4 pl-4" style={{ borderColor: ac }}>
+          <div className="text-4xl font-black tracking-tighter text-slate-900 border-l-4 pl-4" style={{ borderColor: ac }}>
             {header.fullName || 'Your Name'}
-          </h1>
+          </div>
           {header.headline && (
             <p className="text-lg font-bold text-slate-500 mt-2 pl-4 uppercase tracking-[0.2em]">{header.headline}</p>
           )}
@@ -194,7 +194,7 @@ const ModernSidebar = forwardRef<HTMLDivElement, Props>(({ data }, ref) => {
             </div>
           </section>
         )}
-      </main>
+      </div>
     </div>
   );
 });

@@ -6,7 +6,13 @@
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
   X-Frame-Options: SAMEORIGIN
-  Permissions-Policy: camera=(), microphone=(), geolocation=()
+  Cross-Origin-Opener-Policy: same-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
+  Strict-Transport-Security: max-age=31536000; includeSubDomains
+  # The app has no inline <script>, no eval and no third-party scripts. Inline
+  # style attributes and <style> blocks are required by React and by the print
+  # pipeline, and Inter is the only remote font family.
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self'; frame-src 'self'; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'; upgrade-insecure-requests
 
 # Immutable, hashed build assets
 /assets/*
@@ -22,6 +28,10 @@
 /guides/*
   Cache-Control: public, max-age=0, must-revalidate
 
+/404.html
+  Cache-Control: public, max-age=0, must-revalidate
+  X-Robots-Tag: noindex
+
 # Machine-readable files
 /robots.txt
   Cache-Control: public, max-age=86400
@@ -31,3 +41,22 @@
 
 /llms.txt
   Cache-Control: public, max-age=86400
+
+# Netlify serves .webmanifest as octet-stream unless told otherwise, which stops
+# browsers from treating the manifest as JSON.
+/site.webmanifest
+  Content-Type: application/manifest+json
+  Cache-Control: public, max-age=3600
+
+# Static images (not hashed, so a shorter lifetime than /assets)
+/og-image.png
+  Cache-Control: public, max-age=604800
+
+/favicon.svg
+  Cache-Control: public, max-age=604800
+
+/apple-touch-icon.png
+  Cache-Control: public, max-age=604800
+
+/icons/*
+  Cache-Control: public, max-age=604800

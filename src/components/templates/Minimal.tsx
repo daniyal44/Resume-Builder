@@ -21,12 +21,12 @@ const Minimal = forwardRef<HTMLDivElement, Props>(({ data }, ref) => {
   const ac = accentColor || '#475569';
 
   return (
-    <div ref={ref} className="bg-white w-full min-h-[1131px] font-sans text-slate-800 p-16 flex flex-col gap-8 print:shadow-none print:p-12">
+    <div ref={ref} className="bg-white w-full resume-page font-sans text-slate-800 p-16 flex flex-col gap-8 print:shadow-none print:p-12">
       <header className="flex justify-between items-end border-b-2 pb-6 mb-4" style={{ borderColor: ac }}>
         <div className="space-y-1">
-          <h1 className="text-3xl font-black tracking-tighter text-slate-900 uppercase">
+          <div className="text-3xl font-black tracking-tighter text-slate-900 uppercase">
             {header.fullName || 'Your Name'}
-          </h1>
+          </div>
           {header.headline && (
             <p className="text-sm font-bold text-slate-400 uppercase tracking-widest">{header.headline}</p>
           )}

@@ -46,6 +46,7 @@ export default function SkillsForm({ data, onChange }: Props) {
               value={inputValue}
               onChange={(e) => setInputValue(e.target.value)}
               onKeyDown={handleKeyDown}
+              aria-label="Add a skill"
               className="block w-full px-4 py-2.5 border border-zinc-300 dark:border-zinc-700/80 rounded-xl focus:ring-2 focus:ring-orange-500/20 focus:border-orange-500 text-sm outline-none transition-all placeholder:text-zinc-400 dark:text-zinc-500"
               placeholder="e.g. React, TypeScript (Press Enter)"
             />
@@ -68,6 +69,7 @@ export default function SkillsForm({ data, onChange }: Props) {
                 {skill}
                 <button
                   onClick={() => removeSkill(skill)}
+                  aria-label={`Remove ${skill}`}
                   className="p-1 rounded-md hover:bg-orange-200 transition-colors shrink-0 text-orange-600"
                 >
                   <X className="w-3.5 h-3.5" />

@@ -4,6 +4,18 @@ Practical, copy-ready reference for OwnResume. Update it whenever the site's met
 
 ---
 
+## 0. Canonical origin — the one fact to get right
+
+**`https://getyourownresume.netlify.app`** is the production origin. It is the only host used in canonicals,
+`og:url`, `og:image`, JSON-LD `@id`s, the sitemap, `robots.txt` and `llms.txt`.
+
+A previous release shipped `getownresume.netlify.app` everywhere — a host that returns HTTP 502. Canonicals that
+point at a dead origin de-duplicate the whole site out of the index and break every social card, so this is now
+machine-checked: `npm run check:seo` fails the build if the old host reappears, if any canonical is off-origin, or
+if a sitemap URL has no matching file in `dist/`.
+
+---
+
 ## 1. What each acronym means here
 
 | Term | Goal | Where it lives |
@@ -19,10 +31,10 @@ Practical, copy-ready reference for OwnResume. Update it whenever the site's met
 ```
 index.html                → title, description, canonical, OG, Twitter, JSON-LD
 public/robots.txt         → crawl policy + 14 explicitly allowed AI agents
-public/sitemap.xml        → canonical URL list (currently the single SPA route)
+public/sitemap.xml        → canonical URL list (home + 4 static pages)
 public/llms.txt           → one-page factual summary for LLM answer engines
 public/site.webmanifest   → installable app metadata, name consistency
-public/_redirects         → SPA fallback so every path returns 200 + index.html
+public/_redirects         → Google verification passthrough + real 404 for unknown paths
 public/google1ab7400cf65ca469.html  → Google Search Console site verification (must return `google-site-verification: google1ab7400cf65ca469.html` exactly, not the app HTML). Added to `_redirects` with `200!` force-serve rule so the crawler never falls through to `index.html`.
 ```
 
@@ -65,12 +77,21 @@ One primary intent per URL. Never compete with yourself on the same query.
 | `WebApplication` | Product rich result | `name`, `applicationCategory`, `operatingSystem`, `offers`, `featureList` |
 | `HowTo` | Step-by-step result | `name`, `totalTime`, 4 `HowToStep` |
 | `FAQPage` | FAQ rich result | 5 `Question` + `acceptedAnswer` |
-| `BreadcrumbList` | Path display | 2 `ListItem` |
-
 **Validation:** paste the deployed URL into <https://search.google.com/test/rich-results> and
 <https://validator.schema.org/>. Fix all errors before requesting indexing.
 
 > Rule: schema text must match visible page text. Never mark up content that users cannot see.
+
+**Notes on this implementation**
+
+- `FAQPage` answers are copied verbatim from the visible FAQ (in `MarketingSections.tsx`) and from the schema in
+  `index.html`; changing one without the other is a mismatch.
+- There is **no** `BreadcrumbList`: the site has one app route plus top-level pages, so the only honest breadcrumb
+  would be a single item, and the previous version pointed at a `#builder` fragment rather than a URL.
+- `Organization.logo` points at a 512×512 PNG (`/icons/icon-512.png`). SVG logos are not reliably supported in
+  rich results.
+- No `aggregateRating`, no review markup, no `Article` author we do not have. Fabricated trust signals are worse
+  than none.
 
 ---
 
@@ -92,7 +113,7 @@ If you later want to opt out of model training while staying citable in search a
 
 ```xml
 <url>
-  <loc>https://getownresume.netlify.app/</loc>
+  <loc>https://getyourownresume.netlify.app/</loc>
   <lastmod>YYYY-MM-DD</lastmod>
   <changefreq>weekly</changefreq>
   <priority>1.0</priority>
@@ -142,7 +163,9 @@ If you later want to opt out of model training while staying citable in search a
 - [ ] Canonical + OG URLs match the deployed origin
 - [ ] OG image loads at 1200×630 (`/og-image.png`)
 - [ ] JSON-LD validates with 0 errors
+- [ ] `npm run check:seo` passes (origin, sitemap ↔ files, titles, canonicals, JSON-LD, manifest, icons)
 - [ ] `robots.txt`, `sitemap.xml`, `llms.txt` reachable and correct
+- [ ] An unknown URL returns HTTP 404 (not a 200 app shell)
 - [ ] One `h1`, no skipped heading levels
 - [ ] Light/dark and 320 → 1920 px spot-checked
 - [ ] Search Console: request indexing for changed URLs

@@ -10,13 +10,13 @@ const ElegantMinimal = forwardRef<HTMLDivElement, Props>(({ data }, ref) => {
   const ac = accentColor || '#3b82f6';
 
   return (
-    <div ref={ref} className="bg-white min-h-[1131px] font-sans text-slate-900 px-12 py-10">
+    <div ref={ref} className="bg-white resume-page font-sans text-slate-900 px-12 py-10">
       <div className="max-w-[760px] mx-auto space-y-10">
         <header className="space-y-4">
           <div className="flex justify-between items-center gap-4">
             <div>
               <p className="text-sm uppercase tracking-[0.45em] text-slate-400">{header.headline}</p>
-              <h1 className="text-5xl font-black tracking-tight text-slate-900">{header.fullName || 'Your Name'}</h1>
+              <div className="text-5xl font-black tracking-tight text-slate-900">{header.fullName || 'Your Name'}</div>
             </div>
             <div className="rounded-full border-4 border-slate-200 p-4" style={{ borderColor: ac }}>
               {header.profilePicture ? <img src={header.profilePicture} alt={header.fullName} className="w-24 h-24 rounded-full object-cover" /> : <div className="w-24 h-24 rounded-full bg-slate-200" />}

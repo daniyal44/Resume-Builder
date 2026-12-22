@@ -24,7 +24,7 @@ export default function ProjectsForm({ data, onChange }: Props) {
           </div>
           <h3 className="text-xl font-semibold text-zinc-800 dark:text-zinc-100 tracking-tight">Projects</h3>
         </div>
-        <button onClick={handleAdd} className="flex items-center gap-1.5 px-3 py-2 text-sm font-semibold text-zinc-800 dark:text-zinc-200 bg-zinc-100 dark:bg-zinc-800 hover:bg-zinc-200 dark:bg-zinc-700 rounded-xl transition-colors">
+        <button onClick={handleAdd} className="flex items-center gap-1.5 px-3 py-2 text-sm font-semibold text-zinc-800 dark:text-zinc-200 bg-zinc-100 dark:bg-zinc-800 hover:bg-zinc-200 dark:hover:bg-zinc-700 rounded-xl transition-colors">
           <Plus className="w-4 h-4" /> Add Project
         </button>
       </div>
@@ -37,7 +37,11 @@ export default function ProjectsForm({ data, onChange }: Props) {
         ) : (
           data.map((item) => (
             <div key={item.id} className="relative group bg-zinc-50 dark:bg-zinc-800/50 transition-colors border border-zinc-200 dark:border-zinc-800 rounded-xl p-5 hover:border-zinc-300 dark:border-zinc-700 transition-colors shadow-sm">
-              <button onClick={() => onChange(data.filter(i => i.id !== item.id))} className="absolute top-4 right-4 p-2 text-zinc-400 dark:text-zinc-500 hover:text-red-500 hover:bg-red-50 rounded-lg transition-colors">
+              <button
+                onClick={() => onChange(data.filter(i => i.id !== item.id))}
+                aria-label={`Remove ${item.name || 'this'} project`}
+                className="absolute top-4 right-4 p-2 text-zinc-400 dark:text-zinc-500 hover:text-red-500 hover:bg-red-50 dark:hover:bg-red-950/40 rounded-lg transition-colors"
+              >
                 <Trash2 className="w-4 h-4" />
               </button>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-5 pr-10 border-b border-zinc-200 dark:border-zinc-800 pb-5 mb-5">

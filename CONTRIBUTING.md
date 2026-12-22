@@ -7,14 +7,17 @@ improvement.
 ## Getting started
 
 ```bash
-npm ci          # reproducible install from the lockfile
-npm run dev     # http://localhost:5173
-npm run lint    # ESLint
-npm run build   # type-check + production bundle
+npm ci              # reproducible install from the lockfile
+npm run dev         # http://localhost:5173
+npm run lint        # ESLint
+npm test            # Vitest unit suite
+npm run build       # type-check + production bundle
+npm run check:seo   # validates the built dist/ (run after build)
+npm run verify      # all of the above, in order
 ```
 
-Node 20 or newer. There is no backend: everything runs in the browser and resume data is
-stored in `localStorage`.
+Node 20.19 or newer (Vite 8 and Vitest 4 require it). There is no backend: everything runs in the
+browser and resume data is stored in `localStorage`.
 
 ## Project layout
 
@@ -24,18 +27,24 @@ stored in `localStorage`.
 | `src/components/templates/` | The eight A4 resume layouts |
 | `src/components/HomePage.tsx` | Dashboard: hero, continue card, document grid |
 | `src/components/MarketingSections.tsx` | On-page features / how-it-works / FAQ copy |
-| `src/services/` | `localStorage` persistence and PDF parsing |
+| `src/services/` | `resumeIO` (model + validation), `storage` (guarded `localStorage`), `pdfParser` |
+| `tests/` | Vitest suites for the resume model, storage and PDF parser |
+| `scripts/` | Build-time SEO validator and the icon generator |
 | `public/` | Static SEO/AEO pages, `robots.txt`, `sitemap.xml`, `llms.txt`, OG image |
 | `index.html` | Meta tags and JSON-LD structured data |
 
 ## Adding a template
 
 1. Create `src/components/templates/YourTemplate.tsx` — `forwardRef<HTMLDivElement>`, accepts
-   `data: ResumeData`, renders a white page that prints to exactly one A4 sheet
-   (`w-full min-h-[1131px]` at 800 px wide).
+   `data: ResumeData`, renders a white page that prints to exactly one A4 sheet. Put the `resume-page`
+   class on the root element: it owns the 800 × 1131 px geometry.
 2. Read the accent colour from `data.accentColor` and fall back to a sensible default.
-3. Register it in the template list used by `ResumePreview.tsx` and keep the id stable.
-4. Add a row for it to the table in `README.md` and to `public/templates/index.html`.
+3. Do **not** use `<h1>` or `<main>` inside a template. Templates are embedded in pages that already have one
+   of each, and in up to five dashboard thumbnails at once. Use neutral elements (`div`/`p`/`h2`/`h3`).
+4. Register the id in `ResumePreview.tsx`, in `TEMPLATE_IDS` (`src/services/resumeIO.ts`) and in the list in
+   `src/components/forms/DesignForm.tsx`.
+5. Add a row for it to `README.md` and to `public/templates/index.html`, then run
+   `npm run build && npm run check:seo`.
 
 ## UI rules
 
@@ -44,6 +53,9 @@ stored in `localStorage`.
 - Interactive elements need an accessible name (`aria-label` or visible text) and a visible
   focus state. Do not remove `:focus-visible` outlines.
 - Keep one `<h1>` per page and order headings without skipping levels.
+- Icon-only buttons must carry an `aria-label` that names the item they affect.
+- Never render user input with `dangerouslySetInnerHTML`, and never call `localStorage` outside
+  `src/services/storage.ts`. Imported data must go through `normalizeResumeData`.
 
 ## Content and SEO pages
 
@@ -55,8 +67,10 @@ the `<title>`, meta description, canonical URL, Open Graph tags and JSON-LD in s
 
 - Commit messages follow `type: summary` — `feat:`, `fix:`, `docs:`, `refactor:`, `chore:`.
 - One logical change per pull request; describe *why* in the body.
-- `npm run lint` and `npm run build` must pass — CI runs both on Node 20 and 22.
-- Never commit personal resume data, tokens, `.env` files or exported PDFs.
+- `npm run lint`, `npm test`, `npm run build` and `npm run check:seo` must pass — CI runs all four on
+  Node 20 and 22.
+- Add or extend a test in `tests/` when you change the resume model, storage or the PDF parser.
+- Never commit personal resume data, tokens, `.env` files, exported PDFs or build output (`dist/`).
 
 ## Security
 

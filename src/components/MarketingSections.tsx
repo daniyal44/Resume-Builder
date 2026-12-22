@@ -19,8 +19,8 @@ const FEATURES = [
   },
   {
     icon: Download,
-    title: 'Pixel-perfect PDF export',
-    body: 'A true A4 page with no browser headers or footers — the PDF looks exactly like the live preview you approved.',
+    title: 'Clean A4 PDF export',
+    body: 'A true A4 page with no browser headers, footers or watermark, printed from the same layout you see in the live preview.',
   },
   {
     icon: ShieldCheck,
@@ -58,7 +58,7 @@ const FAQS = [
     a: 'Yes. Every template exports real text with conventional section headings, so applicant tracking systems can parse your experience, education and skills.',
   },
   {
-    q: 'Do I need an account to download my résumé?',
+    q: 'Do I need an account to download my resume?',
     a: 'No. You can create, preview and download your resume as a PDF without signing up or sharing an email address.',
   },
 ];

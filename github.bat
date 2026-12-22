@@ -115,6 +115,18 @@ if "!RUN_BUILD!"=="1" (
         echo [ERROR] Build failed - fix the errors above, then run again.
         goto :fail
     )
+    echo [3a/5] Running SEO check...
+    call npm run check:seo
+    if errorlevel 1 (
+        echo [ERROR] SEO check failed - fix the errors above, then run again.
+        goto :fail
+    )
+    echo [3b/5] Running tests...
+    call npm test
+    if errorlevel 1 (
+        echo [ERROR] Tests failed - fix the errors above, then run again.
+        goto :fail
+    )
 ) else (
     echo [1/5] Verification skipped ^(pass --build to lint + build first^).
     echo [2/5] -

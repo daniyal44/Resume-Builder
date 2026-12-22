@@ -2,7 +2,7 @@
 
 I build fast, private, no-nonsense web apps — mostly React, TypeScript and Tailwind.
 
-[![Portfolio](https://img.shields.io/badge/OwnResume-live-3b82f6?style=for-the-badge&logo=netlify&logoColor=white)](https://getownresume.netlify.app/)
+[![Portfolio](https://img.shields.io/badge/OwnResume-live-3b82f6?style=for-the-badge&logo=netlify&logoColor=white)](https://getyourownresume.netlify.app/)
 
 ## 🚀 Featured project — OwnResume
 
@@ -11,7 +11,7 @@ templates, a live A4 preview, PDF import and one-click export — everything sto
 visitor's own browser.
 
 [![Repo](https://img.shields.io/badge/daniyal44%2FResume--Builder-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/daniyal44/Resume-Builder)
-[![Live](https://img.shields.io/badge/Try_it-free-22c55e?style=for-the-badge)](https://getownresume.netlify.app/)
+[![Live](https://img.shields.io/badge/Try_it-free-22c55e?style=for-the-badge)](https://getyourownresume.netlify.app/)
 
 - **Stack:** React 19 · TypeScript · Vite · Tailwind CSS v4 · pdfjs-dist
 - **SEO / AEO / GEO:** JSON-LD `@graph`, crawlable static guide pages, `llms.txt`, AI-crawler policy
@@ -40,4 +40,4 @@ visitor's own browser.
 ## 📫 Reach me
 
 - Open an issue or a discussion on [Resume-Builder](https://github.com/daniyal44/Resume-Builder/issues)
-- Try the app: [getownresume.netlify.app](https://getownresume.netlify.app/)
+- Try the app: [getyourownresume.netlify.app](https://getyourownresume.netlify.app/)

@@ -379,7 +379,12 @@ export const extractPdfText = async (arrayBuffer: ArrayBuffer): Promise<string> 
   const pdfWorker = await import('pdfjs-dist/legacy/build/pdf.worker.min.js?url');
   pdfjs.GlobalWorkerOptions.workerSrc = pdfWorker.default;
 
-  const pdf = await pdfjs.getDocument({ data: arrayBuffer }).promise;
+  // `isEvalSupported: false` disables pdf.js' dynamic function compilation. It is
+  // the mitigation Mozilla recommends for GHSA-wgrm-67xf-hhpq (CVE-2024-4367), the
+  // arbitrary-JS-execution issue in pdf.js <= 4.1 that a crafted PDF can trigger.
+  // It also keeps the parser inside a CSP without 'unsafe-eval'. Remove only when
+  // pdf.js is upgraded to >= 6.5.438, where the flaw is fixed.
+  const pdf = await pdfjs.getDocument({ data: arrayBuffer, isEvalSupported: false }).promise;
   const pages: string[] = [];
 
   for (let pageIndex = 1; pageIndex <= pdf.numPages; pageIndex += 1) {

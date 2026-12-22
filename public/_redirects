@@ -1,5 +1,8 @@
-# Google Search Console site verification — never send this to the SPA fallback
+# Google Search Console site verification — never send this to the 404 page
 /google1ab7400cf65ca469.html    /google1ab7400cf65ca469.html    200!
 
-# SPA fallback — serve the app for any unknown path (Netlify)
-/*    /index.html   200
+# OwnResume is a single-page app with exactly one route ("/"). Every crawlable
+# landing page is a real HTML file, so unknown paths must return a genuine 404
+# instead of a 200 + app shell (which search engines treat as a soft 404).
+# Netlify serves 404.html with an HTTP 404 status for every unmatched path.
+/*    /404.html    404

@@ -1,8 +1,20 @@
 import { useState, useRef, useEffect, useCallback } from 'react';
-import { Download, Upload, Eye, Edit2, FileDown, Sun, Moon, FileText, Columns, ArrowLeft } from 'lucide-react';
+import {
+  Download, Upload, Eye, Edit2, FileDown, Sun, Moon, FileText, Columns, ArrowLeft,
+  CheckCircle2, AlertTriangle, X,
+} from 'lucide-react';
 import { useReactToPrint } from 'react-to-print';
 import type { ResumeData } from './types/resume';
-import { loadResumes, saveResume, deleteResume, generateId, type SavedResume } from './services/storage';
+import {
+  loadResumes,
+  saveResume,
+  deleteResume,
+  loadTheme,
+  saveTheme,
+  generateId,
+  type SavedResume,
+} from './services/storage';
+import { createBlankResume, downloadJson, parseResumeJson } from './services/resumeIO';
 import { extractPdfText, parsePdfResumeText } from './services/pdfParser';
 import PersonalInfoForm from './components/forms/PersonalInfoForm';
 import ProfilesForm from './components/forms/ProfilesForm';
@@ -16,28 +28,7 @@ import DesignForm from './components/forms/DesignForm';
 import ResumePreview from './components/ResumePreview';
 import HomePage from './components/HomePage';
 
-const blankResume: ResumeData = {
-  header: {
-    profilePicture: '',
-    fullName: '',
-    headline: '',
-    email: '',
-    website: '',
-    contactNumber: '',
-    physicalAddress: '',
-  },
-  profiles: [],
-  education: [],
-  experience: [],
-  projects: [],
-  skills: [],
-  interests: [],
-  summary: '',
-  certifications: '',
-  languages: '',
-  templateId: 'modern-sidebar',
-  accentColor: '#3b82f6',
-};
+const blankResume: ResumeData = createBlankResume();
 
 type AppScreen = 'home' | 'editor';
 
@@ -48,10 +39,8 @@ function App() {
   const [resumes, setResumes] = useState<SavedResume[]>(() => loadResumes());
 
   const [viewMode, setViewMode] = useState<'edit' | 'preview' | 'split'>('split');
-  const [isDarkMode, setIsDarkMode] = useState(() => {
-    const saved = localStorage.getItem('theme');
-    return saved ? saved === 'dark' : true;
-  });
+  const [isDarkMode, setIsDarkMode] = useState(() => loadTheme() !== 'light');
+  const [notice, setNotice] = useState<{ tone: 'success' | 'error'; text: string } | null>(null);
 
   const [showUploadMenu, setShowUploadMenu] = useState(false);
   const [showDownloadMenu, setShowDownloadMenu] = useState(false);
@@ -62,21 +51,30 @@ function App() {
   const printRef = useRef<HTMLDivElement>(null);
   const [previewScale, setPreviewScale] = useState(1);
 
-  useEffect(() => {
-    const handleClickOutside = () => { setShowUploadMenu(false); setShowDownloadMenu(false); };
-    document.addEventListener('click', handleClickOutside);
-    return () => document.removeEventListener('click', handleClickOutside);
-  }, []);
+  const closeMenus = useCallback(() => { setShowUploadMenu(false); setShowDownloadMenu(false); }, []);
 
   useEffect(() => {
-    if (isDarkMode) {
-      document.documentElement.classList.add('dark');
-      localStorage.setItem('theme', 'dark');
-    } else {
-      document.documentElement.classList.remove('dark');
-      localStorage.setItem('theme', 'light');
-    }
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') closeMenus();
+    };
+    document.addEventListener('click', closeMenus);
+    document.addEventListener('keydown', handleKeyDown);
+    return () => {
+      document.removeEventListener('click', closeMenus);
+      document.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [closeMenus]);
+
+  useEffect(() => {
+    document.documentElement.classList.toggle('dark', isDarkMode);
+    saveTheme(isDarkMode ? 'dark' : 'light');
   }, [isDarkMode]);
+
+  useEffect(() => {
+    if (!notice) return undefined;
+    const timer = window.setTimeout(() => setNotice(null), notice.tone === 'error' ? 8000 : 5000);
+    return () => window.clearTimeout(timer);
+  }, [notice]);
 
   const handlePrint = useReactToPrint({
     contentRef: printRef,
@@ -85,20 +83,31 @@ function App() {
       : 'Resume',
   });
 
+  // The A4 page is authored at 800 px, so the preview scales to whatever width
+  // the panel actually has — including when a sidebar collapses, not only on
+  // window resize. Padding is subtracted so the page never overflows the panel.
   useEffect(() => {
-    const updateScale = () => {
-      if (previewContainerRef.current) {
-        const availableWidth = previewContainerRef.current.clientWidth;
-        const scale = Math.min(availableWidth / 800, 1);
-        setPreviewScale(scale);
-      }
+    const container = previewContainerRef.current;
+    if (!container) return undefined;
+
+    const measure = () => {
+      const styles = window.getComputedStyle(container);
+      const padding = parseFloat(styles.paddingLeft || '0') + parseFloat(styles.paddingRight || '0');
+      const available = container.clientWidth - padding;
+      if (available > 0) setPreviewScale(Math.min(available / 800, 1));
     };
-    setTimeout(updateScale, 50);
-    window.addEventListener('resize', updateScale);
-    return () => window.removeEventListener('resize', updateScale);
+
+    measure();
+    if (typeof ResizeObserver === 'undefined') {
+      window.addEventListener('resize', measure);
+      return () => window.removeEventListener('resize', measure);
+    }
+    const observer = new ResizeObserver(measure);
+    observer.observe(container);
+    return () => observer.disconnect();
   }, [viewMode, screen]);
 
-  // ─── Persist current resume whenever data changes ───────────────────────────
+  // ─── Persistence ────────────────────────────────────────────────────────────
   const persistResume = useCallback((data: ResumeData, id: string) => {
     const entry: SavedResume = {
       id,
@@ -106,14 +115,47 @@ function App() {
       updatedAt: new Date().toISOString(),
       data,
     };
-    saveResume(entry);
+    if (!saveResume(entry)) {
+      setNotice({
+        tone: 'error',
+        text: 'This browser could not save your resume (storage blocked or full). Export a JSON backup so you do not lose it.',
+      });
+    }
     setResumes(loadResumes());
   }, []);
 
-  const handleResumeDataChange = (data: ResumeData) => {
-    setResumeData(data);
-    if (activeResumeId) persistResume(data, activeResumeId);
-  };
+  const handleResumeDataChange = (data: ResumeData) => setResumeData(data);
+
+  // Autosave is debounced so keystrokes stay cheap even with a large resume, and
+  // flushed on hide/unload so nothing is lost inside the debounce window.
+  const latestRef = useRef<{ id: string | null; data: ResumeData }>({ id: null, data: blankResume });
+
+  useEffect(() => {
+    latestRef.current = { id: activeResumeId, data: resumeData };
+  }, [activeResumeId, resumeData]);
+
+  useEffect(() => {
+    if (screen !== 'editor' || !activeResumeId || resumeData === blankResume) return undefined;
+    const timer = window.setTimeout(() => persistResume(resumeData, activeResumeId), 400);
+    return () => window.clearTimeout(timer);
+  }, [screen, activeResumeId, resumeData, persistResume]);
+
+  useEffect(() => {
+    const flush = () => {
+      const { id, data } = latestRef.current;
+      if (!id || data === blankResume) return;
+      saveResume({ id, name: data.header.fullName || 'Untitled', updatedAt: new Date().toISOString(), data });
+    };
+    const onVisibilityChange = () => {
+      if (document.visibilityState === 'hidden') flush();
+    };
+    window.addEventListener('pagehide', flush);
+    document.addEventListener('visibilitychange', onVisibilityChange);
+    return () => {
+      window.removeEventListener('pagehide', flush);
+      document.removeEventListener('visibilitychange', onVisibilityChange);
+    };
+  }, []);
 
   // ─── Navigation ─────────────────────────────────────────────────────────────
   const openNewResume = () => {
@@ -138,91 +180,47 @@ function App() {
   };
 
   const goHome = () => {
-    // auto-save before leaving
-    if (activeResumeId) persistResume(resumeData, activeResumeId);
-    setResumes(loadResumes());
+    // Save immediately instead of waiting for the debounce timer.
+    if (activeResumeId && resumeData !== blankResume) persistResume(resumeData, activeResumeId);
     setScreen('home');
   };
 
   // ─── Import / Export ────────────────────────────────────────────────────────
   const handleExportJSON = () => {
-    const dataStr = JSON.stringify(resumeData, null, 2);
-    const uri = 'data:application/json;charset=utf-8,' + encodeURIComponent(dataStr);
-    const a = document.createElement('a');
-    a.setAttribute('href', uri);
-    a.setAttribute('download', 'resume.json');
-    a.click();
+    downloadJson(resumeData);
+    setNotice({ tone: 'success', text: 'JSON backup downloaded.' });
   };
 
   const handleImportJSON = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
+    // Reset immediately so picking the same file twice still fires onChange.
+    if (fileInputRefJSON.current) fileInputRefJSON.current.value = '';
     if (!file) return;
 
     const reader = new FileReader();
     reader.onload = (ev) => {
       try {
         const result = ev.target?.result;
-        if (typeof result !== 'string') throw new Error('Invalid file content');
-        
-        const rawJson = JSON.parse(result) as Record<string, unknown>;
-        
-        // Basic validation: must have at least a header or some recognizable ResumeData structure
-        if (!rawJson || typeof rawJson !== 'object') throw new Error('Invalid JSON format');
-
-        const asRecord = (value: unknown): Record<string, unknown> | null =>
-          value && typeof value === 'object' && !Array.isArray(value)
-            ? (value as Record<string, unknown>)
-            : null;
-
-        const source: Record<string, unknown> =
-          asRecord(rawJson.data) ?? asRecord(rawJson.resumeData) ?? rawJson;
-
-        const header: Record<string, unknown> = asRecord(source.header) ?? {};
+        if (typeof result !== 'string') throw new Error('The file could not be read as text.');
+        const importedData = parseResumeJson(result, generateId);
         const id = generateId();
-        
-        const importedData: ResumeData = {
-          ...blankResume, // Start with defaults
-          ...source,      // Layer on imported data if present
-          profiles: Array.isArray(source.profiles) ? source.profiles : [],
-          education: Array.isArray(source.education) ? source.education : [],
-          experience: Array.isArray(source.experience) ? source.experience : [],
-          projects: Array.isArray(source.projects) ? source.projects : [],
-          skills: Array.isArray(source.skills) ? source.skills : [],
-          interests: Array.isArray(source.interests) ? source.interests : [],
-          templateId: typeof source.templateId === 'string' ? source.templateId : 'modern-sidebar',
-          accentColor: typeof source.accentColor === 'string' ? source.accentColor : '#3b82f6',
-          header: {
-            ...blankResume.header,
-            ...header,
-            profilePicture: typeof header.profilePicture === 'string' ? header.profilePicture : blankResume.header.profilePicture,
-            fullName: typeof header.fullName === 'string' ? header.fullName : blankResume.header.fullName,
-            headline: typeof header.headline === 'string' ? header.headline : '',
-            email: typeof header.email === 'string' ? header.email : blankResume.header.email,
-            website: typeof header.website === 'string' ? header.website : '',
-            contactNumber: typeof header.contactNumber === 'string' ? header.contactNumber : blankResume.header.contactNumber,
-            physicalAddress: typeof header.physicalAddress === 'string' ? header.physicalAddress : blankResume.header.physicalAddress,
-          },
-          summary: typeof source.summary === 'string' ? source.summary : blankResume.summary,
-          certifications: typeof source.certifications === 'string' ? source.certifications : blankResume.certifications,
-          languages: typeof source.languages === 'string' ? source.languages : blankResume.languages,
-        };
-
         setActiveResumeId(id);
         setResumeData(importedData);
         persistResume(importedData, id);
         setScreen('editor');
+        setNotice({ tone: 'success', text: 'Backup restored. Review the sections, then export when ready.' });
       } catch (err) {
-        console.error('Import error:', err);
-        alert('Failed to parse the JSON file. Please ensure it is a valid resume export.');
+        const message = err instanceof Error ? err.message : 'Unknown error';
+        setNotice({ tone: 'error', text: `Could not restore that backup. ${message}` });
       }
     };
+    reader.onerror = () => setNotice({ tone: 'error', text: 'That file could not be read. Try exporting it again.' });
     reader.readAsText(file);
-    // Reset the input value so the same file can be picked again
-    if (fileInputRefJSON.current) fileInputRefJSON.current.value = '';
   };
 
   const handleImportPDF = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
+    if (fileInputRefPDF.current) fileInputRefPDF.current.value = '';
     if (!file) return;
 
     try {
@@ -235,43 +233,78 @@ function App() {
       setResumeData(newData);
       persistResume(newData, id);
       setScreen('editor');
-      alert('PDF parsed successfully. Please review and refine the imported resume content.');
+      setNotice({ tone: 'success', text: 'PDF parsed. Review and refine the imported details before exporting.' });
     } catch (err) {
-      console.error('PDF Parse Error:', err);
       const message = err instanceof Error ? err.message : String(err);
-      if (message.includes('image-only') || message.includes('No text content found')) {
-        alert('This PDF seems to be an image-only scan. Please use a text-based PDF for better results.');
+      console.error('PDF parse error:', err);
+      if (/image-only|No text content found/i.test(message)) {
+        setNotice({
+          tone: 'error',
+          text: 'That PDF looks like an image-only scan. Import a text-based PDF, or type the details manually.',
+        });
       } else {
-        alert('Failed to extract text from the PDF file. Error: ' + (message || 'Unknown error'));
+        setNotice({ tone: 'error', text: `Could not read that PDF. ${message || 'Unknown error'}` });
       }
     }
-
-    if (fileInputRefPDF.current) fileInputRefPDF.current.value = '';
   };
+
 
   // ─── ViewToggleGroup ─────────────────────────────────────────────────────────
   const ViewToggleGroup = () => (
     <div className="flex items-center bg-zinc-100 dark:bg-zinc-800 p-1 rounded-lg shrink-0 border border-zinc-200 dark:border-zinc-700/50">
       <button
         onClick={() => setViewMode('edit')}
+        aria-pressed={viewMode === 'edit'}
         className={`flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-md transition-all ${viewMode === 'edit' ? 'bg-white dark:bg-zinc-600 text-zinc-900 dark:text-white shadow-sm' : 'text-zinc-500 hover:text-zinc-700 dark:text-zinc-400 dark:hover:text-zinc-200'}`}
       >
         <Edit2 className="w-3.5 h-3.5" /> Edit
       </button>
       <button
         onClick={() => setViewMode('preview')}
+        aria-pressed={viewMode === 'preview'}
         className={`flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-md transition-all ${viewMode === 'preview' ? 'bg-white dark:bg-zinc-600 text-zinc-900 dark:text-white shadow-sm' : 'text-zinc-500 hover:text-zinc-700 dark:text-zinc-400 dark:hover:text-zinc-200'}`}
       >
         <Eye className="w-3.5 h-3.5" /> Preview
       </button>
       <button
         onClick={() => setViewMode('split')}
+        aria-pressed={viewMode === 'split'}
         className={`hidden lg:flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-md transition-all ${viewMode === 'split' ? 'bg-white dark:bg-zinc-600 text-zinc-900 dark:text-white shadow-sm' : 'text-zinc-500 hover:text-zinc-700 dark:text-zinc-400 dark:hover:text-zinc-200'}`}
       >
         <Columns className="w-3.5 h-3.5" /> Split
       </button>
     </div>
   );
+
+  // ─── Notifications ───────────────────────────────────────────────────────────
+  const Notice = () =>
+    notice ? (
+      <div className="pointer-events-none fixed inset-x-0 bottom-4 z-[60] flex justify-center px-4 print:hidden">
+        <div
+          role="status"
+          aria-live="polite"
+          className={`pointer-events-auto flex w-full max-w-md items-start gap-2.5 rounded-xl border px-4 py-3 text-sm shadow-lg ${
+            notice.tone === 'error'
+              ? 'border-red-200 bg-red-50 text-red-800 dark:border-red-900/60 dark:bg-red-950 dark:text-red-200'
+              : 'border-emerald-200 bg-emerald-50 text-emerald-800 dark:border-emerald-900/60 dark:bg-emerald-950 dark:text-emerald-200'
+          }`}
+        >
+          {notice.tone === 'error' ? (
+            <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
+          ) : (
+            <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
+          )}
+          <p className="flex-1 leading-snug">{notice.text}</p>
+          <button
+            onClick={() => setNotice(null)}
+            aria-label="Dismiss notification"
+            className="rounded-md p-1 transition-colors hover:bg-black/5 dark:hover:bg-white/10"
+          >
+            <X className="h-3.5 w-3.5" aria-hidden="true" />
+          </button>
+        </div>
+      </div>
+    ) : null;
 
   // ─── HOME PAGE ───────────────────────────────────────────────────────────────
   if (screen === 'home') {
@@ -289,6 +322,7 @@ function App() {
           onOpen={openResume}
           onDelete={handleDelete}
         />
+        <Notice />
       </>
     );
   }
@@ -330,6 +364,7 @@ function App() {
             <button
               onClick={() => { setShowUploadMenu(!showUploadMenu); setShowDownloadMenu(false); }}
               aria-label="Import a resume"
+              aria-haspopup="true"
               aria-expanded={showUploadMenu}
               className="flex items-center gap-1.5 px-2.5 sm:px-4 py-2 text-xs sm:text-sm font-semibold text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800 rounded-lg transition-colors border border-zinc-200 dark:border-zinc-800 shadow-sm"
             >
@@ -354,6 +389,7 @@ function App() {
             <button
               onClick={() => { setShowDownloadMenu(!showDownloadMenu); setShowUploadMenu(false); }}
               aria-label="Export your resume"
+              aria-haspopup="true"
               aria-expanded={showDownloadMenu}
               className="flex items-center gap-1.5 px-2.5 sm:px-4 py-2 text-xs sm:text-sm font-semibold text-white bg-zinc-900 dark:bg-zinc-100 dark:text-zinc-900 hover:bg-zinc-800 dark:hover:bg-zinc-200 rounded-lg transition-colors shadow-sm"
             >
@@ -439,16 +475,13 @@ function App() {
               </div>
             </div>
 
-            {/* Live Preview section ends here */}
           </div>
         </div>
       </main>
+
+      <Notice />
     </div>
   );
 }
 
 export default App;
-
-
-
-//When a user uploads a PDF to enhance their resume, analyze the document to match its headings with the current resume format and automatically populate all relevant fields, such as name, email, contact information, etc., in their appropriate positions.//

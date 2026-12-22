@@ -15,10 +15,10 @@ const Classic = forwardRef<HTMLDivElement, Props>(({ data }, ref) => {
   const ac = accentColor || '#1e293b';
 
   return (
-    <div ref={ref} className="bg-white w-full min-h-[1131px] font-sans text-zinc-800 p-12 flex flex-col gap-5 print:p-10">
+    <div ref={ref} className="bg-white w-full resume-page font-sans text-zinc-800 p-12 flex flex-col gap-5 print:p-10">
       {/* Header */}
       <header className="text-center pb-5 border-b-2" style={{ borderColor: ac }}>
-        <h1 className="text-4xl font-black tracking-tight uppercase" style={{ color: ac }}>{header.fullName || 'Your Name'}</h1>
+        <div className="text-4xl font-black tracking-tight uppercase" style={{ color: ac }}>{header.fullName || 'Your Name'}</div>
         {header.headline && <p className="text-sm font-semibold tracking-widest mt-1 text-zinc-500 uppercase">{header.headline}</p>}
         <div className="flex flex-wrap justify-center gap-x-4 gap-y-1 mt-3 text-xs text-zinc-600">
           {header.email && <span>✉ {header.email}</span>}

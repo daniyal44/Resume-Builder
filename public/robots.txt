@@ -1,13 +1,33 @@
 # ─────────────────────────────────────────────────────────────────────────────
-# robots.txt — https://getownresume.netlify.app/
+# robots.txt — https://getyourownresume.netlify.app/
 # OwnResume: free, private, ATS-friendly resume builder
+# Last updated: 2026-12-22
 # ─────────────────────────────────────────────────────────────────────────────
 
-# ─── Search engines ──────────────────────────────────────────────────────────
+# ─── Global policy ───────────────────────────────────────────────────────────
 User-agent: *
 Allow: /
+Disallow: /assets/
+# Keep build-time and dev artefacts out of the index (none are shipped, but be safe)
+Disallow: /*.map$
 
-# ─── AI answer engines & LLM crawlers (AEO / GEO) ────────────────────────────
+# ─── Search engines ─────────────────────────────────────────────────────────
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: DuckDuckBot
+Allow: /
+
+User-agent: Slurp
+Allow: /
+
+User-agent: YandexBot
+Allow: /
+
+# ─── AI answer engines & LLM crawlers (AEO / GEO) ───────────────────────────
 # Explicitly allowed so assistants can cite and summarise OwnResume accurately.
 User-agent: GPTBot
 Allow: /
@@ -54,11 +74,18 @@ Allow: /
 User-agent: Bytespider
 Allow: /
 
-User-agent: DuckDuckBot
+User-agent: Meta-ExternalAgent
 Allow: /
 
-User-agent: Bingbot
+User-agent: FacebookBot
 Allow: /
+
+User-agent: Diffbot
+Allow: /
+
+# ─── Crawl hygiene ──────────────────────────────────────────────────────────
+User-agent: *
+Crawl-delay: 1
 
 # ─── Sitemaps ────────────────────────────────────────────────────────────────
-Sitemap: https://getownresume.netlify.app/sitemap.xml
+Sitemap: https://getyourownresume.netlify.app/sitemap.xml

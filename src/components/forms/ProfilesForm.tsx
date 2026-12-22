@@ -37,7 +37,11 @@ export default function ProfilesForm({ data, onChange }: Props) {
         ) : (
           data.map((item) => (
             <div key={item.id} className="relative group bg-zinc-50 dark:bg-zinc-800/50 transition-colors border border-zinc-200 dark:border-zinc-800 rounded-xl p-5 hover:border-indigo-300 transition-colors shadow-sm grid grid-cols-1 md:grid-cols-3 gap-5 pr-12">
-              <button onClick={() => onChange(data.filter(i => i.id !== item.id))} className="absolute top-4 right-4 p-2 text-zinc-400 dark:text-zinc-500 hover:text-red-500 hover:bg-red-50 rounded-lg transition-colors">
+              <button
+                onClick={() => onChange(data.filter(i => i.id !== item.id))}
+                aria-label={`Remove ${item.network || item.username || 'this'} profile`}
+                className="absolute top-4 right-4 p-2 text-zinc-400 dark:text-zinc-500 hover:text-red-500 hover:bg-red-50 dark:hover:bg-red-950/40 rounded-lg transition-colors"
+              >
                 <Trash2 className="w-4 h-4" />
               </button>
               <div>

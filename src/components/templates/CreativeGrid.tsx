@@ -11,7 +11,7 @@ const CreativeGrid = forwardRef<HTMLDivElement, Props>(({ data }, ref) => {
   const ac = accentColor || '#3b82f6';
 
   return (
-    <div ref={ref} className="bg-white min-h-[1131px] font-sans text-slate-900 p-10">
+    <div ref={ref} className="bg-white resume-page font-sans text-slate-900 p-10">
       <div className="grid grid-cols-12 gap-6 h-full">
         <div className="col-span-12 xl:col-span-4 bg-slate-50 rounded-[2rem] p-8 flex flex-col gap-8">
           <div className="space-y-4">
@@ -20,7 +20,7 @@ const CreativeGrid = forwardRef<HTMLDivElement, Props>(({ data }, ref) => {
             </div>
             <div>
               <div className="text-xs uppercase tracking-[0.45em] text-slate-400">About</div>
-              <h1 className="text-3xl font-black text-slate-900 mt-3">{header.fullName || 'Your Name'}</h1>
+              <div className="text-3xl font-black text-slate-900 mt-3">{header.fullName || 'Your Name'}</div>
               <p className="text-sm text-slate-500 mt-2 leading-6">{header.headline}</p>
             </div>
           </div>

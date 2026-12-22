@@ -27,13 +27,13 @@ const Pikachu = forwardRef<HTMLDivElement, Props>(({ data }, ref) => {
   };
 
   return (
-    <div ref={ref} className="bg-white w-full min-h-[1131px] font-sans text-slate-800 flex print:shadow-none">
+    <div ref={ref} className="bg-white w-full resume-page font-sans text-slate-800 flex print:shadow-none">
       {/* Main Content (Left) */}
-      <main className="flex-1 p-12 flex flex-col gap-10">
+      <div className="flex-1 p-12 flex flex-col gap-10">
         <header className="space-y-3">
-          <h1 className="text-5xl font-black tracking-tighter text-slate-900 border-b-8 pb-3 w-fit" style={{ borderColor: ac }}>
+          <div className="text-5xl font-black tracking-tighter text-slate-900 border-b-8 pb-3 w-fit" style={{ borderColor: ac }}>
             {header.fullName || 'Your Name'}
-          </h1>
+          </div>
           {header.headline && (
             <p className="text-xl font-bold text-slate-400 uppercase tracking-[0.25em]">{header.headline}</p>
           )}
@@ -80,7 +80,7 @@ const Pikachu = forwardRef<HTMLDivElement, Props>(({ data }, ref) => {
             </div>
           </section>
         )}
-      </main>
+      </div>
 
       {/* Sidebar (Right - Dark) */}
       <aside className="w-[300px] bg-slate-900 text-white p-8 flex flex-col gap-10 shrink-0">

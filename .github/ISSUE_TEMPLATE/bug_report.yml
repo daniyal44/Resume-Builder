@@ -23,7 +23,7 @@ body:
     attributes:
       label: Steps to reproduce
       placeholder: |
-        1. Open https://getownresume.netlify.app/
+        1. Open https://getyourownresume.netlify.app/
         2. Create a resume and choose "Classic"
         3. Add 4 experience entries
         4. Click Export PDF

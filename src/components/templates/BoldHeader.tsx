@@ -11,7 +11,7 @@ const BoldHeader = forwardRef<HTMLDivElement, Props>(({ data }, ref) => {
   const ac = accentColor || '#1e293b';
 
   return (
-    <div ref={ref} className="bg-white w-full min-h-[1131px] font-sans text-slate-800 p-16 flex flex-col gap-10 print:shadow-none print:p-12">
+    <div ref={ref} className="bg-white w-full resume-page font-sans text-slate-800 p-16 flex flex-col gap-10 print:shadow-none print:p-12">
       {/* Header */}
       <header className="flex flex-col items-center text-center gap-6">
         {header.profilePicture && (
@@ -20,9 +20,9 @@ const BoldHeader = forwardRef<HTMLDivElement, Props>(({ data }, ref) => {
           </div>
         )}
         <div className="space-y-2">
-          <h1 className="text-5xl font-black tracking-tighter text-slate-900 uppercase italic">
+          <div className="text-5xl font-black tracking-tighter text-slate-900 uppercase italic">
             {header.fullName || 'Your Name'}
-          </h1>
+          </div>
           {header.headline && (
             <p className="text-xl font-bold tracking-[0.3em] uppercase" style={{ color: ac }}>{header.headline}</p>
           )}

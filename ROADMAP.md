@@ -1,35 +1,44 @@
-# Roadmap for Resume Builder
+# Roadmap
 
-## Current Version (1.0)
-- ✅ Resume creation with multiple templates (Classic, Modern, etc.)
-- ✅ Form-based data entry (Personal Info, Experience, Education, Skills, etc.)
-- ✅ PDF import and parsing for resume data
-- ✅ Local storage for saving resumes
-- ✅ Export to PDF
-- ✅ Responsive design with Tailwind CSS
+Status: **1.1.0 shipped** (12 November 2026). This file lists work that is *not* done yet, in priority order.
+Completed work is recorded in [CHANGELOG.md](CHANGELOG.md) and [PROJECT_STATUS.md](PROJECT_STATUS.md).
 
-## Planned Features (1.1)
-- 🔄 Improve PDF parsing accuracy with better text extraction
-- 🔄 Add more resume templates (Creative, Professional, etc.)
-- 🔄 Export to Word document format
-- 🔄 Add resume preview with print styles
-- 🔄 Improve mobile responsiveness
+## Now — correctness and security
 
-## Future Enhancements (2.0)
-- 🔄 User authentication and cloud storage
-- 🔄 Resume sharing and collaboration
-- 🔄 Integration with LinkedIn for data import
-- 🔄 AI-powered resume suggestions
-- 🔄 Job application tracking
-- 🔄 Multi-language support
+| Item | Why | Notes |
+| --- | --- | --- |
+| Upgrade `pdfjs-dist` to ≥ 6.5.438 | Clears GHSA-wgrm-67xf-hhpq (CVE-2024-4367); currently mitigated with `isEvalSupported: false` | Worker path and module names change; needs a manual import test with real resumes and a browser-support review |
+| Associate every `<label>` with its control | Screen readers currently get some field names from placeholders | Mechanical: add `id`/`htmlFor` across `src/components/forms/` |
+| Multi-page resumes | A resume longer than one A4 sheet overflows instead of paginating | Needs page-break rules per template and a preview that shows multiple sheets |
+| Self-host the Inter font | Removes the last third-party request (Google Fonts sees visitor IPs) | Add woff2 files + `@font-face`, drop the `<link>` tags in `index.html` and the static pages |
 
-## Technical Improvements
-- 🔄 Performance optimization
-- 🔄 Better error handling and validation
-- 🔄 Unit and integration tests
-- 🔄 Accessibility improvements (WCAG compliance)
+## Next — quality gates
 
-## Timeline
-- Q2 2024: Release 1.1 with improved parsing and new templates
-- Q4 2024: Release 2.0 with cloud features
-- 2025: Advanced AI features and integrations
+| Item | Why |
+| --- | --- |
+| Component tests with `@testing-library/react` + jsdom | Cover the editor flow (add entry → preview updates → autosave) |
+| Recorded accessibility audit (axe + Lighthouse) | Current a11y work is manually reviewed only |
+| Cross-browser pass (Firefox, Safari) | Chromium is the only engine exercised, and print output is engine-specific |
+| PDF import fixture set | The parser is tested at text level, not against real-world PDFs |
+
+## Later — product
+
+| Item | Notes |
+| --- | --- |
+| Word/DOCX export | Deliberately not attempted: it needs a document generator and a new dependency |
+| Cover letter builder | Reuses the resume model and templates |
+| ATS keyword score | Must stay local and heuristic — no uploading of resumes to any service |
+| More locales | Requires translating the static pages as well as the UI |
+
+## Explicitly out of scope
+
+- Accounts, cloud sync, team sharing or any backend — the privacy model is the product.
+- Analytics or third-party tracking.
+- Server-side PDF rendering.
+
+## Historical note
+
+The previous version of this file listed 2024 milestones (cloud storage, LinkedIn import, "AI" suggestions)
+alongside features that had already shipped. Those items are intentionally dropped or deferred: cloud storage and
+LinkedIn import contradict the local-only privacy model, and automated "AI" suggestions were never implemented —
+the importer is a deterministic parser.

@@ -15,7 +15,7 @@ concurrency:
 
 jobs:
   verify:
-    name: Lint & build (Node ${{ matrix.node }})
+    name: Lint, test & build (Node ${{ matrix.node }})
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
@@ -38,16 +38,24 @@ jobs:
       - name: Lint
         run: npm run lint
 
+      - name: Unit tests (resume model, storage, PDF parser)
+        run: npm test
+
       - name: Type-check & build
         run: npm run build
 
       - name: Verify crawlable static pages shipped
+        shell: bash
         run: |
           for f in dist/index.html dist/templates/index.html \
                    dist/guides/ats-resume/index.html \
                    dist/guides/how-to-write-a-resume/index.html \
                    dist/guides/resume-format/index.html \
-                   dist/robots.txt dist/sitemap.xml dist/llms.txt; do
+                   dist/robots.txt dist/sitemap.xml dist/llms.txt \
+                   dist/apple-touch-icon.png dist/icons/icon-192.png; do
             test -f "$f" || { echo "missing: $f"; exit 1; }
           done
-          echo "All crawlable pages and SEO files are present."
+          echo "All crawlable pages, SEO files and icons are present."
+
+      - name: Validate SEO surface (canonical origin, sitemap, schema, manifest)
+        run: npm run check:seo

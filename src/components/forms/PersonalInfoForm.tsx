@@ -45,18 +45,20 @@ export default function PersonalInfoForm({ data, onChange }: Props) {
               <>
                 <img src={data.profilePicture} alt="Profile" onError={() => setFailedSrc(data.profilePicture)} className="w-full h-full object-cover" />
                 <div className="absolute inset-0 bg-black/40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
-                  <button 
+                  <button
                     onClick={() => handleChange('profilePicture', '')}
-                    className="p-2 bg-white dark:bg-[#09090b] transition-colors/20 hover:bg-white dark:bg-[#09090b] transition-colors/40 rounded-full text-white backdrop-blur-sm transition-colors"
+                    aria-label="Remove profile picture"
+                    className="p-2 bg-black/50 hover:bg-black/70 rounded-full text-white backdrop-blur-sm transition-colors"
                   >
-                    <Trash2 className="w-5 h-5" />
+                    <Trash2 className="w-5 h-5" aria-hidden="true" />
                   </button>
                 </div>
               </>
             ) : (
-              <label className="flex flex-col items-center justify-center w-full h-full cursor-pointer text-zinc-400 dark:text-zinc-500 hover:text-zinc-700 dark:text-zinc-300 transition-colors font-bold tracking-wide text-zinc-900 dark:text-zinc-100">
-                <Upload className="w-6 h-6 mb-2" />
+              <label className="flex flex-col items-center justify-center w-full h-full cursor-pointer text-zinc-500 hover:text-zinc-800 dark:text-zinc-400 dark:hover:text-zinc-200 transition-colors">
+                <Upload className="w-6 h-6 mb-2" aria-hidden="true" />
                 <span className="text-xs font-semibold uppercase tracking-wider">Upload</span>
+                <span className="sr-only">profile picture</span>
                 <input type="file" accept="image/*" className="hidden" onChange={handleImageUpload} />
               </label>
             )}
@@ -69,6 +71,7 @@ export default function PersonalInfoForm({ data, onChange }: Props) {
               type="url"
               value={data.profilePicture.startsWith('http') ? data.profilePicture : ''}
               onChange={(e) => handleChange('profilePicture', e.target.value)}
+              aria-label="Profile picture URL"
               className="block w-full pl-8 pr-3 py-2 border border-zinc-300 dark:border-zinc-700/80 rounded-lg focus:ring-2 focus:ring-zinc-900/5 dark:ring-zinc-100/10 focus:border-zinc-500 dark:border-zinc-500 text-xs outline-none transition-all placeholder:text-zinc-400 dark:text-zinc-500 bg-zinc-50 dark:bg-zinc-800/50 transition-colors hover:bg-white dark:bg-[#09090b] transition-colors focus:bg-white dark:bg-[#09090b] transition-colors"
               placeholder="Paste URL..."
             />
